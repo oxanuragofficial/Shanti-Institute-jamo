@@ -1,27 +1,26 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import { WhatsAppProvider } from './components/WhatsAppChooser.jsx'
 
-// Everything except the home page is split into its own chunk.
-const About = lazy(() => import('./pages/About.jsx'))
-const Courses = lazy(() => import('./pages/Courses.jsx'))
-const CourseDetail = lazy(() => import('./pages/CourseDetail.jsx'))
-const AchievementDetail = lazy(() => import('./pages/Achievements.jsx'))
-const AchievementsIndex = lazy(() => import('./pages/Achievements.jsx').then((m) => ({ default: m.AchievementsIndex })))
-const Gallery = lazy(() => import('./pages/Gallery.jsx'))
-const Contact = lazy(() => import('./pages/Contact.jsx'))
-const Placement = lazy(() => import('./pages/Placement.jsx'))
-const PlacementTerms = lazy(() => import('./pages/PlacementTerms.jsx'))
-const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+import About from './pages/About.jsx'
+import Courses from './pages/Courses.jsx'
+import CourseDetail from './pages/CourseDetail.jsx'
+import Gallery from './pages/Gallery.jsx'
+import Contact from './pages/Contact.jsx'
+import Placement from './pages/Placement.jsx'
+import PlacementTerms from './pages/PlacementTerms.jsx'
+import NotFound from './pages/NotFound.jsx'
+import AchievementDetail, { AchievementsIndex } from './pages/Achievements.jsx'
+import Seo from './components/Seo.jsx'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      // wait a tick so lazy pages have rendered
+      // wait a tick so the new page has rendered
       const t = setTimeout(() => {
         document.getElementById(hash.slice(1))?.scrollIntoView()
       }, 60)
@@ -41,10 +40,10 @@ export default function App() {
       >
         Skip to content
       </a>
+      <Seo />
       <ScrollManager />
       <Header />
       <main id="main" tabIndex={-1} className="min-h-[60vh] outline-none">
-        <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -58,7 +57,6 @@ export default function App() {
             <Route path="/placement-terms" element={<PlacementTerms />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Suspense>
       </main>
       <Footer />
     </WhatsAppProvider>

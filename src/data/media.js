@@ -15,9 +15,10 @@
 // ──────────────────────────────────────────────────────────────
 
 const courseFiles = import.meta.glob('/src/assets/courses/*/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
-const achievementFiles = import.meta.glob('/src/assets/achievements/*/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
+const achievementFiles = import.meta.glob('/src/assets/achievements/{events,recognition}/*.{jpg,jpeg,webp,avif,JPG,JPEG,WEBP,AVIF}', { eager: true, query: '?url', import: 'default' })
 const bannerFiles = import.meta.glob('/src/assets/banner/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
-const galleryFiles = import.meta.glob('/src/assets/gallery/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
+// Sample illustrations (not photographs) are excluded from the gallery.
+const galleryFiles = import.meta.glob(['/src/assets/gallery/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', '!/src/assets/gallery/{certificates,classroom,lab,students}__*', '!/src/assets/gallery/events__*.png', '!/src/assets/gallery/institute__building.png'], { eager: true, query: '?url', import: 'default' })
 const bannerMobileFiles = import.meta.glob('/src/assets/banner-mobile/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
 const facultyFiles = import.meta.glob('/src/assets/faculty/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
 const aboutFiles = import.meta.glob('/src/assets/about/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}', { eager: true, query: '?url', import: 'default' })
@@ -54,7 +55,7 @@ const byAchievement = groupByFolder(achievementFiles)
 const toImages = (entries, label, photosFirst = false) =>
   preferPhotos(entries, photosFirst).map(([p, src], i) => ({
     src,
-    alt: `${label}: image ${i + 1}`,
+    alt: `${label} at Shanti Institute Jamo, ${/\.jpe?g|\.webp/i.test(p) ? 'photograph' : 'graphic'} ${i + 1}`,
   }))
 
 export const getCourseImages = (course) => toImages(byCourse[course.id] || [], course.name)
@@ -62,16 +63,12 @@ export const getAchievementImages = (id, label) => toImages(byAchievement[id] ||
 // Real photographs of an achievement category (shown as a photo grid on its page).
 export const getAchievementPhotos = (id, label) =>
   (byAchievement[id] || []).filter(([p]) => isPhoto(p)).sort(([a], [b]) => byName(baseName(a), baseName(b))).map(([, src], i) => ({ src, alt: `${label}: photo ${i + 1}`, title: `${label} ${i + 1}` }))
-// Graphics/illustrations of a category (used by the item cards, which have their own text).
-export const getAchievementItemImages = (id, label) => {
-  const all = byAchievement[id] || []
-  const gfx = all.filter(([p]) => !isPhoto(p))
-  return toImages(gfx.length ? gfx : all, label)
-}
-
-export const bannerImages = toImages(Object.entries(bannerFiles), 'Shanti Institute banner')
-// Phone banners (about 3:2, taller than the wide banners). Shown below 768px wide when this folder has images.
-export const bannerMobileImages = toImages(Object.entries(bannerMobileFiles), 'Shanti Institute banner')
+const phoneBanners = toImages(Object.entries(bannerMobileFiles), 'Shanti Institute banner')
+// Each slide carries its phone version (3:2, shown below 768px) when one exists.
+export const bannerImages = toImages(Object.entries(bannerFiles), 'Shanti Institute banner').map((img, i) => ({
+  ...img,
+  phoneSrc: phoneBanners[i]?.src,
+}))
 
 // "events__annual-day.jpg" -> { category: "Events", title: "Annual Day" }
 const pretty = (s) => s.replace(/^\d+[-_]?/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())

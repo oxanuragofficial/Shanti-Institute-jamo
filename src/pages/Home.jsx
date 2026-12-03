@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import Banner from '../components/Banner.jsx'
 import CourseGrid from '../components/CourseGrid.jsx'
 import { WhatsAppLink } from '../components/WhatsAppChooser.jsx'
@@ -18,10 +17,6 @@ import { galleryImages } from '../data/media.js'
 import { SITE, directionsUrl, telHref, generalEnquiryMessage } from '../data/site.js'
 
 export default function Home() {
-  useSeo({
-    description:
-      'Shanti Institute Technical Degree College, Jamo Bazar, Bihar 841413. Computer, accounting and technical skill courses including ADCA, DCA, Tally and DTP. Call or enroll on WhatsApp.',
-  })
   const previews = galleryImages.slice(0, 8)
 
   return (

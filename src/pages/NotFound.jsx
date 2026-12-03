@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 
 export default function NotFound() {
-  useSeo({ title: 'Page not found' })
   return (
     <section className="container-x py-20 text-center">
       <p className="eyebrow">Error 404</p>

@@ -33,7 +33,9 @@ export default function Carousel({
   const [dx, setDx] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [visible, setVisible] = useState(false)
-  const [reduced] = useState(() => prefersReducedMotion())
+  const [reduced, setReduced] = useState(false) // read after mount so server and browser markup match
+  const [held, setHeld] = useState(false) // pointer over, or keyboard focus inside
+  useEffect(() => setReduced(prefersReducedMotion()), [])
   const [shape, setShape] = useState({}) // src -> 'cover' | 'contain'
   const root = useRef(null)
   const drag = useRef(null)
@@ -66,14 +68,14 @@ export default function Carousel({
   }, [])
 
   useEffect(() => {
-    if (count < 2 || reduced || !visible || dragging) return
+    if (count < 2 || reduced || !visible || dragging || held) return
     let t
     const start = setTimeout(() => {
       step(1)
       t = setInterval(() => step(1), interval)
     }, interval + offset)
     return () => { clearTimeout(start); clearInterval(t) }
-  }, [count, reduced, visible, dragging, interval, offset, step, index])
+  }, [count, reduced, visible, dragging, held, interval, offset, step, index])
 
   if (!count) return null
 
@@ -111,8 +113,7 @@ export default function Carousel({
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
   }
-  const onImgLoad = (src) => (e) => {
-    const im = e.currentTarget
+  const measure = (src, im) => {
     const box = im.parentElement
     if (!box || !im.naturalWidth) return
     const ri = im.naturalWidth / im.naturalHeight
@@ -120,6 +121,10 @@ export default function Carousel({
     const mode = fit === 'auto' ? (Math.abs(ri / rb - 1) > 0.12 ? 'contain' : 'cover') : fit
     setShape((s) => (s[src] === mode ? s : { ...s, [src]: mode }))
   }
+  // pictures that finished loading before React attached its handlers
+  useEffect(() => {
+    root.current?.querySelectorAll('img[data-src]').forEach((im) => { if (im.complete) measure(im.dataset.src, im) })
+  }, [])
 
   return (
     <section
@@ -128,6 +133,10 @@ export default function Carousel({
       aria-label={label}
       className={`group relative overflow-hidden bg-navy-50 ${compact ? 'z-10' : ''} ${rounded} ${bordered ? 'border border-line' : ''} ${className}`}
       onKeyDown={onKeyDown}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHeld(true) }}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={(e) => { if (e.target.matches(':focus-visible')) setHeld(true) }}
+      onBlur={() => setHeld(false)}
     >
       <div
         className={`relative w-full ${aspect}`}
@@ -142,7 +151,7 @@ export default function Carousel({
           className="absolute inset-0 flex"
           style={{
             transform: `translate3d(calc(${-pos * 100}% + ${dx}px),0,0)`,
-            transition: anim && !dragging && !prefersReducedMotion() ? 'transform .55s cubic-bezier(.22,.7,.2,1)' : 'none',
+            transition: anim && !dragging && !reduced ? 'transform .55s cubic-bezier(.22,.7,.2,1)' : 'none',
             willChange: 'transform',
           }}
           onTransitionEnd={onTrackEnd}
@@ -150,9 +159,9 @@ export default function Carousel({
           {slides.map((img, slot) => {
             const real = slot >= 1 && slot <= count
             const mode = shape[img.src] || (fit === 'contain' ? 'contain' : 'cover')
-            const eager = (priority && slot <= 2) || (visible && Math.abs(slot - pos) <= 1)
+            const eager = (priority && slot === 1) || (visible && Math.abs(slot - pos) <= 1)
             return (
-              <figure
+              <div
                 key={`${slot}-${img.src}`}
                 role={real ? 'group' : undefined}
                 aria-roledescription={real ? 'slide' : undefined}
@@ -164,22 +173,26 @@ export default function Carousel({
                   <img src={img.src} alt="" aria-hidden="true" decoding="async" loading={eager ? 'eager' : 'lazy'} draggable="false"
                     className="absolute inset-0 h-full w-full scale-110 object-cover opacity-90 blur-2xl" />
                 )}
+                <picture className="contents">
+                {img.phoneSrc && <source media="(max-width: 767px)" srcSet={img.phoneSrc} />}
                 <img
                   src={img.src}
+                  data-src={img.src}
                   alt={real ? img.alt || img.title || '' : ''}
                   loading={eager ? 'eager' : 'lazy'}
                   fetchPriority={priority && slot === 1 ? 'high' : undefined}
                   decoding="async"
                   draggable="false"
-                  onLoad={onImgLoad(img.src)}
+                  onLoad={(e) => measure(img.src, e.currentTarget)}
                   className={`relative h-full w-full ${mode === 'contain' ? 'object-contain' : 'object-cover'}`}
                 />
+                </picture>
                 {img.title && (
-                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent px-4 pb-4 pt-10 text-sm font-semibold text-white">
+                  <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent px-4 pb-4 pt-10 text-sm font-semibold text-white">
                     {img.title}
-                  </figcaption>
+                  </p>
                 )}
-              </figure>
+              </div>
             )
           })}
         </div>

@@ -14,7 +14,7 @@ export default function Footer() {
             <p className="font-serif text-lg font-bold leading-tight text-white">Shanti Institute<br /><span className="text-sm font-semibold text-navy-200">Technical Degree College, Jamo</span></p>
           </div>
           <p className="mt-4 max-w-xs text-sm text-navy-200">
-            Technical, computer and vocational skill education at Jamo Bazar, Bihar. A branch of the Shanti Institute network.
+            Technical, computer and vocational skill education at Jamo Bazar, Siwan, Bihar. Shanti Institute Jamo is a branch of the Shanti Institute network.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export default function Footer() {
         <nav aria-label="Courses">
           <h2 className="!font-sans !text-sm !font-bold uppercase tracking-wider !text-white">Courses</h2>
           <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
-            {courses.slice(0, 6).map((c) => (
+            {courses.map((c) => (
               <li key={c.id}><Link to={`/courses/${c.id}`} className="text-navy-100 no-underline hover:text-white hover:underline">{c.name}</Link></li>
             ))}
             <li><Link to="/courses" className="font-semibold text-white no-underline hover:underline">All courses</Link></li>
@@ -74,7 +74,7 @@ export default function Footer() {
               Official organization website <ExternalLink size={14} aria-hidden="true" />
             </a>
           </p>
-          <p>© {year} Shanti Institute Technical Degree College, Jamo.</p>
+          <p suppressHydrationWarning>© {year} Shanti Institute Technical Degree College, Jamo.</p>
         </div>
       </div>
     </footer>

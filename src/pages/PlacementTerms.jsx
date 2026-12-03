@@ -1,23 +1,16 @@
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { Link } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import { WhatsAppLink } from '../components/WhatsAppChooser.jsx'
 import { BadgeCheck, Check, Phone, WhatsAppIcon } from '../components/Icons.jsx'
 import { PLACEMENT, termsPage as t } from '../data/placement.js'
 import { SITE, telHref } from '../data/site.js'
 
 export default function PlacementTerms() {
-  useSeo({ title: t.title, description: 'Placement terms and conditions at Shanti Institute Technical Degree College, Jamo: what the placement commitment covers and what to confirm before enrolling.' })
   return (
     <>
       <section className="border-b border-line bg-navy-50">
         <div className="container-x py-10 lg:py-14">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li><Link to="/" className="hover:underline">Home</Link></li><li aria-hidden="true">/</li>
-              <li><Link to="/placement" className="hover:underline">Placement</Link></li><li aria-hidden="true">/</li>
-              <li aria-current="page">Terms and conditions</li>
-            </ol>
-          </nav>
+          <Breadcrumbs />
           <h1 className="mt-3 max-w-3xl">{t.title}</h1>
           <div className="mt-5 flex max-w-3xl items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-700 text-white"><BadgeCheck size={22} aria-hidden="true" /></span>

@@ -26,7 +26,7 @@ export default function AboutCollage({ className = '' }) {
         </div>
         <div className="flex flex-col items-center justify-center rounded-2xl bg-accent p-3 text-center text-white">
           <p className="font-serif text-3xl font-bold leading-none sm:text-4xl">{faculty.length}</p>
-          <p className="mt-1.5 text-xs font-semibold text-white/90 sm:text-sm">Faculty members</p>
+          <p className="mt-1.5 text-xs font-semibold text-white sm:text-sm">Faculty members</p>
         </div>
       </div>
     </div>
