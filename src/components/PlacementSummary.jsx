@@ -18,7 +18,7 @@ export default function PlacementSummary({ className = '' }) {
       </div>
       <p className="mt-3 text-center text-[0.95rem] text-navy-900">{PLACEMENT.aboutText}</p>
       <div className="mt-3 text-center">
-        <Link to={PLACEMENT.pagePath} className="btn btn-navy btn-sm">Read more <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link to={PLACEMENT.pagePath} className="btn btn-navy btn-sm">Read more<span className="sr-only"> about placement</span> <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   )

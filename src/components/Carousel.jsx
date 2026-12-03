@@ -159,7 +159,7 @@ export default function Carousel({
           {slides.map((img, slot) => {
             const real = slot >= 1 && slot <= count
             const mode = shape[img.src] || (fit === 'contain' ? 'contain' : 'cover')
-            const eager = (priority && slot <= 2) || (visible && Math.abs(slot - pos) <= 1)
+            const eager = (priority && slot === 1) || (visible && Math.abs(slot - pos) <= 1)
             return (
               <div
                 key={`${slot}-${img.src}`}
