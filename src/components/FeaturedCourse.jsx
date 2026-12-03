@@ -1,3 +1,4 @@
+import OutlineNotice from './OutlineNotice.jsx'
 import { Link } from 'react-router-dom'
 import Carousel from './Carousel.jsx'
 import PlacementNote from './PlacementNote.jsx'
@@ -27,13 +28,15 @@ export default function FeaturedCourse({ course }) {
             {course.description.map((p) => <p key={p}>{p}</p>)}
           </div>
 
-          <h4 className="mt-5 flex items-center gap-2 !font-sans text-sm font-bold uppercase tracking-wide text-navy-800"><ShieldCheck size={18} className="text-accent" aria-hidden="true" /> What you will learn</h4>
+          <h4 className="mt-5 flex items-center gap-2 !font-sans text-sm font-bold uppercase tracking-wide text-navy-800"><ShieldCheck size={18} className="text-accent" aria-hidden="true" /> {course.syllabusConfirmed === false ? 'Typical topics' : 'What you will learn'}</h4>
           <ul className="mt-2 grid gap-1.5 text-[0.95rem] sm:grid-cols-2">
             {course.modules.map((m) => (
               <li key={m.title} className="flex items-start gap-2"><Check size={17} className="mt-1 shrink-0 text-accent" aria-hidden="true" />{m.title}</li>
             ))}
             <li className="flex items-start gap-2"><Check size={17} className="mt-1 shrink-0 text-accent" aria-hidden="true" />Practical safety skills</li>
           </ul>
+
+          {course.syllabusConfirmed === false && <OutlineNotice className="mt-4" />}
 
           <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line text-center text-sm">
             {[['Duration', course.duration || 'Ask the institute'], ['Fees', 'Ask the institute'], ['Batch timing', 'Ask the institute']].map(([k, v]) => (

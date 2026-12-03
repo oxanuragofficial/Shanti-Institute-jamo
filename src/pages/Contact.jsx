@@ -1,5 +1,5 @@
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { useSearchParams } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import { WhatsAppLink } from '../components/WhatsAppChooser.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
 import { MapPin, Phone, Mail, Navigation, ExternalLink, WhatsAppIcon } from '../components/Icons.jsx'
@@ -7,11 +7,6 @@ import { getCourse } from '../data/courses.js'
 import { SITE, directionsUrl, generalEnquiryMessage, telHref } from '../data/site.js'
 
 export default function Contact() {
-  useSeo({
-    title: 'Contact',
-    description:
-      'Contact Shanti Institute Technical Degree College, Jamo Bazar, Bihar 841413. Call, WhatsApp, get directions or send an enquiry about a course.',
-  })
   const [params] = useSearchParams()
   const q = params.get('course')
   const initial = q && (q === 'general' || getCourse(q)) ? q : ''
@@ -20,7 +15,7 @@ export default function Contact() {
     <>
       <section className="border-b border-line bg-navy-50">
         <div className="container-x py-12 lg:py-16">
-          <p className="eyebrow">Contact</p>
+          <Breadcrumbs />
           <h1 className="mt-2">Talk to the institute</h1>
           <p className="mt-4 max-w-2xl text-[1.05rem] text-muted">
             Ask about a course, fees, batch timing or admission. Calling or sending a WhatsApp message is the quickest way to get an answer.

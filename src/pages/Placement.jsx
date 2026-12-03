@@ -1,22 +1,16 @@
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { Link } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import { WhatsAppLink } from '../components/WhatsAppChooser.jsx'
 import { BadgeCheck, Check, Phone, WhatsAppIcon } from '../components/Icons.jsx'
 import { PLACEMENT, placementPage as pg } from '../data/placement.js'
 import { SITE, telHref, generalEnquiryMessage } from '../data/site.js'
 
 export default function Placement() {
-  useSeo({ title: pg.title, description: 'Placement at Shanti Institute Technical Degree College, Jamo: 100+ students placed, a stated 100% placement guarantee, and how students are prepared.' })
   return (
     <>
       <section className="border-b border-line bg-navy-50">
         <div className="container-x py-10 lg:py-14">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li><Link to="/" className="hover:underline">Home</Link></li><li aria-hidden="true">/</li>
-              <li aria-current="page">Placement</li>
-            </ol>
-          </nav>
+          <Breadcrumbs />
           <h1 className="mt-3 max-w-3xl">{pg.title}</h1>
           <div className="mt-6 grid max-w-md grid-cols-2 gap-3 text-center">
             <div className="rounded-xl bg-white p-4 shadow-sm"><p className="text-3xl font-extrabold text-navy-900">{PLACEMENT.placedCount}</p><p className="text-sm font-semibold text-muted">Students placed</p></div>

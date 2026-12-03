@@ -1,13 +1,9 @@
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { useMemo, useState } from 'react'
-import useSeo from '../hooks/useSeo.js'
 import GalleryGrid from '../components/GalleryGrid.jsx'
 import { galleryImages } from '../data/media.js'
 
 export default function Gallery() {
-  useSeo({
-    title: 'Gallery',
-    description: 'Photographs of Shanti Institute Technical Degree College, Jamo Bazar, Bihar.',
-  })
   const [cat, setCat] = useState('All')
   const cats = useMemo(() => ['All', ...new Set(galleryImages.map((i) => i.category).filter(Boolean))], [])
   const shown = cat === 'All' ? galleryImages : galleryImages.filter((i) => i.category === cat)
@@ -16,7 +12,7 @@ export default function Gallery() {
     <>
       <section className="border-b border-line bg-navy-50">
         <div className="container-x py-10 lg:py-14">
-          <p className="eyebrow">Gallery</p>
+          <Breadcrumbs />
           <h1 className="mt-2">Photo Gallery</h1>
         </div>
       </section>

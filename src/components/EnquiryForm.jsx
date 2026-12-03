@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { courses, courseFull } from '../data/courses.js'
 import {
   SITE, courseEnquiryMessage, generalEnquiryMessage, telHref,
@@ -26,9 +26,13 @@ function validate(values) {
 }
 
 export default function EnquiryForm({ initialCourse = '' }) {
-  const [values, setValues] = useState({ name: '', phone: '', email: '', course: initialCourse, message: '' })
+  const [values, setValues] = useState({ name: '', phone: '', email: '', course: '', message: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | prepared | failed
+
+  useEffect(() => {
+    if (initialCourse) setValues((v) => ({ ...v, course: initialCourse }))
+  }, [initialCourse])
 
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }))
   const courseObj = courses.find((c) => c.id === values.course)

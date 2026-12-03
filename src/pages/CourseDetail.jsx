@@ -1,5 +1,6 @@
+import OutlineNotice from '../components/OutlineNotice.jsx'
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { Link, useParams } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import Carousel from '../components/Carousel.jsx'
 import CourseCard from '../components/CourseCard.jsx'
 import { showsPlacement } from '../data/placement.js'
@@ -23,10 +24,6 @@ const List = ({ items }) => (
 export default function CourseDetail() {
   const { id } = useParams()
   const course = getCourse(id)
-  useSeo({
-    title: course ? course.name : 'Course not found',
-    description: course ? `${course.name} at Shanti Institute Technical Degree College, Jamo. ${course.summary}` : undefined,
-  })
   if (!course) return <NotFound />
 
   const short = courseShort(course)
@@ -39,13 +36,7 @@ export default function CourseDetail() {
       <section className="border-b border-line bg-navy-50">
         <div className="container-x grid items-center gap-8 py-8 lg:grid-cols-2 lg:gap-12 lg:py-12">
           <div>
-            <nav aria-label="Breadcrumb" className="text-sm text-muted">
-              <ol className="flex flex-wrap items-center gap-1.5">
-                <li><Link to="/courses" className="hover:underline">Courses</Link></li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page">{short}</li>
-              </ol>
-            </nav>
+            <Breadcrumbs current={short} />
             <h1 className="mt-3">{course.name}</h1>
             {course.code && <p className="mt-1 text-lg font-semibold text-navy-700">{course.code}</p>}
             <p className="mt-3 text-[1.02rem] text-muted">{course.summary}</p>
@@ -62,6 +53,7 @@ export default function CourseDetail() {
         <div className="min-w-0 space-y-12">
           <section aria-labelledby="about-h">
             <h2 id="about-h" className="!text-2xl">About this course</h2>
+            {course.syllabusConfirmed === false && <OutlineNotice className="mt-3" />}
             <div className="mt-3 space-y-3 text-[1.02rem]">
               {course.description.map((p) => <p key={p}>{p}</p>)}
             </div>
@@ -87,7 +79,7 @@ export default function CourseDetail() {
           </section>
 
           <section aria-labelledby="learn-h">
-            <h2 id="learn-h" className="!text-2xl">What you will learn</h2>
+            <h2 id="learn-h" className="!text-2xl">{course.syllabusConfirmed === false ? 'Typical topics' : 'What you will learn'}</h2>
             <ol className="mt-5 grid gap-4 sm:grid-cols-2">
               {course.modules.map((m, i) => (
                 <li key={m.title} className="card p-5">

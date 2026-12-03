@@ -9,6 +9,14 @@ export const SITE = {
   parentName: 'Shanti Institute Technical Degree College',
   tagline: 'Technical & Computer Education',
 
+  // Production address. Used for canonical URLs, the sitemap and structured data.
+  url: 'https://sitdcjamo.vercel.app',
+  // Other names people use for the institute (used in structured data). Confirm with the institute.
+  alternateNames: ['Shanti Institute Jamo', 'SITDC Jamo'],
+  district: 'Siwan',
+  // Paste the content value of Google Search Console's "HTML tag" verification here, then deploy.
+  googleSiteVerification: '',
+
   address: {
     line1: 'Barauli Road, Jamo Bazar',
     line2: 'Bihar – 841413',

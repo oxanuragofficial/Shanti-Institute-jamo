@@ -1,3 +1,9 @@
+## SEO and production update
+- Pre-rendered pages, per-page metadata, JSON-LD, sitemap.xml, robots.txt, real 404s, security headers.
+- Removed sample faculty biographies, sample achievements (certificates and student projects pages now redirect) and sample illustrations from the gallery. Unconfirmed syllabuses are labelled.
+- Placement pages set to noindex until terms are confirmed.
+- Images optimised, duplicate files removed, fonts self-hosted, dependencies patched, contrast fixed.
+
 # Final version: what is in this folder
 
 Check these to confirm you have the latest files:

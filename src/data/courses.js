@@ -5,6 +5,8 @@
 //  • ADCA, DCA, Computer Accounting (CA), DTP, Tally: durations and syllabus topics
 //    come from the official Shanti Institute course pages. Descriptions are rewritten.
 //  • Computer Operator: 3-month duration from the network's capsule-course list.
+//  • Courses marked `syllabusConfirmed: false` are labelled on the site as a general outline.
+//    Remove that line once the institute confirms the syllabus.
 //  • Safety Officer, Store Keeper, Typing, Time Keeper, AutoCAD: no syllabus or duration
 //    is published, so the descriptions/modules below are SAMPLE TEXT written to be
 //    replaced by the institute's own syllabus. No duration is shown for them.
@@ -115,6 +117,7 @@ const allCourses = [
   },
   {
     id: 'safety-officer',
+    syllabusConfirmed: false,
     name: 'Safety Officer',
     code: '',
     duration: '',
@@ -165,6 +168,7 @@ const allCourses = [
   },
   {
     id: 'store-keeper',
+    syllabusConfirmed: false,
     name: 'Store Keeper',
     code: '',
     duration: '',
@@ -187,6 +191,7 @@ const allCourses = [
   },
   {
     id: 'computer-operator',
+    syllabusConfirmed: false,
     name: 'Computer Operator',
     code: '',
     duration: '3 Months',
@@ -228,6 +233,7 @@ const allCourses = [
   },
   {
     id: 'typing',
+    syllabusConfirmed: false,
     name: 'Typing',
     code: '',
     duration: '',
@@ -250,6 +256,7 @@ const allCourses = [
   },
   {
     id: 'time-keeper',
+    syllabusConfirmed: false,
     name: 'Time Keeper',
     code: '',
     duration: '',
@@ -272,6 +279,7 @@ const allCourses = [
   },
   {
     id: 'autocad',
+    syllabusConfirmed: false,
     name: 'AutoCAD',
     code: '',
     duration: '',

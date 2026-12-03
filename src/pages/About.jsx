@@ -1,5 +1,5 @@
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { Link } from 'react-router-dom'
-import useSeo from '../hooks/useSeo.js'
 import PlacementSummary from '../components/PlacementSummary.jsx'
 import Carousel from '../components/Carousel.jsx'
 import AboutCollage from '../components/AboutCollage.jsx'
@@ -10,17 +10,12 @@ import { features, focusPoints } from '../data/features.js'
 import { ORGANIZATION, SITE } from '../data/site.js'
 
 export default function About() {
-  useSeo({
-    title: 'About the Institute',
-    description:
-      'About Shanti Institute Technical Degree College, Jamo Bazar, Bihar: a branch of the Shanti Institute network offering practical technical, computer and vocational courses.',
-  })
   return (
     <>
       <section className="border-b border-line bg-navy-50">
         <div className="container-x grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:py-16">
           <div>
-            <p className="eyebrow">About</p>
+            <Breadcrumbs />
             <h1 className="mt-2 max-w-3xl">Practical technical education at Jamo Bazar</h1>
             <p className="mt-4 max-w-2xl text-[1.05rem] text-muted">
               Shanti Institute Technical Degree College, Jamo is the Jamo branch of the Shanti Institute network, offering computer,
@@ -47,9 +42,9 @@ export default function About() {
             </p>
             <h2 className="!mt-10">What you can learn</h2>
             <ul className="space-y-3">
-              <li><strong className="text-navy-900">Technical and vocational:</strong> <Link to="/courses/safety-officer" className="underline underline-offset-2 hover:text-accent-dark">Safety Officer</Link>, <Link to="/courses/autocad" className="underline underline-offset-2 hover:text-accent-dark">AutoCAD</Link>, Store Keeper and Time Keeper.</li>
-              <li><strong className="text-navy-900">Computer:</strong> <Link to="/courses/adca" className="underline underline-offset-2 hover:text-accent-dark">ADCA</Link>, DCA, Computer Operator, DTP and Typing.</li>
-              <li><strong className="text-navy-900">Accounting:</strong> Computer Accounting and <Link to="/courses/tally" className="underline underline-offset-2 hover:text-accent-dark">Tally</Link>.</li>
+              <li><strong className="text-navy-900">Technical and vocational:</strong> <Link to="/courses/safety-officer" className="underline underline-offset-2 hover:text-accent-dark">Safety Officer</Link>, <Link to="/courses/autocad" className="underline underline-offset-2 hover:text-accent-dark">AutoCAD</Link>, <Link to="/courses/store-keeper" className="underline underline-offset-2 hover:text-accent-dark">Store Keeper</Link> and <Link to="/courses/time-keeper" className="underline underline-offset-2 hover:text-accent-dark">Time Keeper</Link>.</li>
+              <li><strong className="text-navy-900">Computer:</strong> <Link to="/courses/adca" className="underline underline-offset-2 hover:text-accent-dark">ADCA</Link>, <Link to="/courses/dca" className="underline underline-offset-2 hover:text-accent-dark">DCA</Link>, <Link to="/courses/computer-operator" className="underline underline-offset-2 hover:text-accent-dark">Computer Operator</Link>, <Link to="/courses/dtp" className="underline underline-offset-2 hover:text-accent-dark">DTP</Link> and <Link to="/courses/typing" className="underline underline-offset-2 hover:text-accent-dark">Typing</Link>.</li>
+              <li><strong className="text-navy-900">Accounting:</strong> <Link to="/courses/computer-accounting" className="underline underline-offset-2 hover:text-accent-dark">Computer Accounting</Link> and <Link to="/courses/tally" className="underline underline-offset-2 hover:text-accent-dark">Tally</Link>.</li>
             </ul>
             <h2 className="!mt-10">How we teach</h2>
             <p>
@@ -66,7 +61,7 @@ export default function About() {
           <aside className="card h-fit p-6">
             <h2 className="!text-xl">Branch details</h2>
             <dl className="mt-4 space-y-4 text-[0.95rem]">
-              <div><dt className="font-semibold text-navy-900">Branch</dt><dd className="text-muted">Jamo (Siwan district listing), Bihar</dd></div>
+              <div><dt className="font-semibold text-navy-900">Branch</dt><dd className="text-muted">Jamo Bazar, Siwan district, Bihar</dd></div>
               <div><dt className="font-semibold text-navy-900">Address</dt><dd className="text-muted">{SITE.address.line1}, {SITE.address.line2}</dd></div>
               <div><dt className="font-semibold text-navy-900">Contact person</dt><dd className="text-muted">{SITE.contactPerson}</dd></div>
             </dl>
@@ -130,7 +125,7 @@ export default function About() {
       <section className="section pt-0" aria-labelledby="pics-h">
         <div className="container-x">
           <SectionHeading eyebrow="In pictures" title="Life at the institute" id="pics-h" />
-          <div className="mt-8"><Carousel images={galleryImages.slice(0, 8)} aspect="aspect-[16/10]" label="Life at the institute" /></div>
+          <div className="mt-8"><Carousel images={galleryImages.slice(0, 8)} aspect="aspect-[16/10]" label="Institute photo slideshow" /></div>
           <p className="mt-5"><Link to="/gallery" className="link-arrow">See the full gallery <ArrowRight size={16} aria-hidden="true" /></Link></p>
         </div>
       </section>
