@@ -183,3 +183,8 @@
 @media (hover: hover) and (pointer: fine) {
   .car-btn { display: inline-flex; }
 }
+
+/* Course pages have a fixed call/enrol bar below 1024px: keep the end of the footer clear of it. */
+@media (max-width: 1023.98px) {
+  body:has([data-sticky-cta]) footer { padding-bottom: 4.5rem; }
+}
