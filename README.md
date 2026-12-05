@@ -1,67 +1,57 @@
-# Shanti Institute Technical Degree College, Jamo — website
+# Shanti Institute Technical Degree College, Jamo
 
-React + Vite + Tailwind. Run: `npm install && npm run dev`. Build: `npm run build` (pre-rendered pages, sitemap and robots.txt in `dist/`). Check: `npm test`. SEO notes: `SEO.md`.
+<p align="center">
+  <a href="https://sitdcjamo.vercel.app/">
+    <img src="https://img.shields.io/badge/🌐_Visit_Live_Website-Visit_Now-16a34a?style=for-the-badge" alt="Visit Live Website" />
+  </a>
+</p>
 
-## Update content (no component edits needed)
-- `src/data/site.js` — address, phones, email, WhatsApp number, enquiry endpoint
-- `src/data/courses.js` — the 11 poster courses
-- `src/data/faculty.js` — faculty names, roles and short factual bios
-- `src/data/achievements.js` — achievement categories (events, recognition); add only real items
-- `src/data/features.js` — "why learn here" points
+A modern, responsive institutional website developed for **Shanti Institute Technical Degree College, Jamo, Bihar, India**.
 
-## Images (automatic — no code changes)
-Drop photos into these folders and run `npm run build`; they appear and rotate automatically:
-- Banner: `src/assets/banner/` (wide, about 2400×800 — the banner is about 300px tall on laptops)
-- Each course: `src/assets/courses/<course-id>/` (e.g. `src/assets/courses/adca/01.jpg`, `02.jpg`…)
-- Achievements: `src/assets/achievements/<events|recognition>/` (.jpg/.webp photographs only)
-- Gallery: `src/assets/gallery/<category>__<name>.jpg` (e.g. `events__annual-day.jpg`)
-- Faculty and Managing Director: `src/assets/faculty/afsar-sir.png`, `neha-khatoon.png`, `priti-miss.png` (square photo, shown round; text in `src/data/faculty.js`)
-- Round logo: `src/assets/logo.png`
-- About image: `src/assets/about/` (one landscape image)
-The sample images are .png files (courses other than Safety Officer are .svg). To replace a sample, save your image over the file with the same name, or delete the sample and add yours. They are generated sample illustrations (a building, labs, classrooms, course screens, certificates, events), not photographs. Once a folder has a real photo, its placeholders are ignored.
+The website provides students, prospective applicants, and visitors with a central place to explore the institute's courses, academic information, faculty, facilities, achievements, and contact details.
 
-## Courses
-Edit `src/data/courses.js`. Safety Officer, Store Keeper, Typing, Time Keeper and AutoCAD have SAMPLE descriptions and no duration (no syllabus was published): replace them with the institute's real syllabus. "Enroll" buttons open WhatsApp with a ready message (`enrollMessage` in `src/data/site.js`).
+## About the Project
 
-## Enquiry form
-No backend is connected, so the form does NOT deliver anything by itself: it offers a pre-filled WhatsApp message instead.
-To receive submissions, create a Formspree (or similar) endpoint and set `VITE_ENQUIRY_ENDPOINT` in `.env`.
+The purpose of this project is to establish a professional digital presence for Shanti Institute and make important institutional information accessible online.
 
-## WhatsApp numbers
-Every WhatsApp button opens a dialog with two numbers (`whatsappNumbers` in `src/data/site.js`): +91 85214 54437 first,
-then +91 80028 55930. The chosen number opens WhatsApp with the course or enquiry message already written.
+Instead of relying only on offline enquiries, students and visitors can explore available course information, view photographs, learn about the institute, and connect directly through WhatsApp.
 
-## Placement commitment
-Text and conditions live in `src/data/placement.js`. It is shown as "the institute states ..." with visible conditions,
-because the exact terms are not yet confirmed. Once the institute gives its written terms, replace `conditions` and set `confirmed: true`.
+The website focuses on clear navigation, responsive design, accessible information, and a user-friendly experience across desktop, tablet, and mobile devices.
 
-## To confirm with the institute before launch
-- The exact placement-guarantee terms (which courses, eligibility, attendance, completion) and whether WhatsApp is active on both numbers
-- Neha Khatoon's photo and an approved biography (the section currently has her name and role only)
-- That WhatsApp is active on +91 80028 55930 (`whatsappNumber` in site.js)
-- That the listed email is the one they want published
-- Whether poster item "CA" means Computer Accounting; durations shown (from the official site)
+## Key Features
 
-## Deploy: GitHub + Vercel
-1. Create an empty repository on github.com (no README), then in this folder run:
-   `git init && git add . && git commit -m "Initial commit" && git branch -M main`
-   `git remote add origin https://github.com/<your-username>/<repo>.git && git push -u origin main`
-2. On vercel.com choose Add New → Project → import the repository. Vercel detects Vite
-   (build `npm run build`, output `dist`). Click Deploy.
-3. Each page is pre-rendered, and `vercel.json` (`cleanUrls`) serves direct links such as `/courses/adca`; unknown URLs return 404.
-4. Optional: add `VITE_ENQUIRY_ENDPOINT` under Project → Settings → Environment Variables, then redeploy.
-5. Every later `git push` to `main` redeploys automatically. Add your domain under Settings → Domains.
+- **Institutional Overview** – Information about the institute, its background, and facilities.
+- **Course Information** – Dedicated pages for available technical and professional courses.
+- **Faculty Section** – Introduction to faculty members and their roles.
+- **Achievements & Recognition** – A place to showcase institutional events and achievements.
+- **Photo Gallery** – Visual highlights of institute activities and facilities.
+- **Placement Information** – Details about the institute's stated placement commitment and conditions.
+- **WhatsApp Integration** – Direct communication for course enquiries and admission-related questions.
+- **Enquiry Experience** – A convenient way for visitors to prepare and send enquiries.
+- **Responsive Design** – Optimized layouts for mobile, tablet, and desktop.
+- **SEO Foundation** – Search-friendly page structure, metadata, sitemap, and robots.txt.
 
-## Adding or removing images (no code changes)
-Drop any number of images into a folder (e.g. `src/assets/courses/safety-officer/`) and rebuild/redeploy. The slideshow on that course, achievement, banner and gallery picks up every file automatically (jpg, jpeg, png, webp, avif, svg, upper or lower case) in file-name order (01, 02, ... 10 sort numerically). Delete a file and it disappears. If a folder holds any photo (non-SVG), SVG placeholders in it are ignored; sample PNGs are not, so overwrite or delete them.
+## Technology Stack
 
-## Logo
-`src/assets/logo.png` (or .svg/.jpg/.webp) is used in the header, footer and home banner automatically. The browser-tab icon is separate: replace `public/favicon.png` (64x64 or larger, square) with your logo too.
+| Technology | Purpose |
+|---|---|
+| React | User interface development |
+| Vite | Development and build tooling |
+| Tailwind CSS | Responsive styling |
+| JavaScript | Application functionality |
+| React Router | Page navigation |
+| Vercel | Website hosting and deployment |
 
-## Photos vs graphics
-Real photographs should be .jpg/.jpeg/.webp (they are listed before .png graphics in Gallery, Achievements and About). Courses and banners follow file-name order: 01, 02, 03 ...
+## Live Website
 
+**[Visit Shanti Institute Technical Degree College](https://sitdcjamo.vercel.app/)**
 
-## Banners
-- Wide banners (3:1, 2000×667): `src/assets/banner/` — laptop/desktop/tablet.
-- Phone banners (3:2, 1200×800): `src/assets/banner-mobile/` — phones under 768px. Use the same file numbers so the order matches. If this folder is empty, phones use the wide banners.
+## Project Objective
+
+To help Shanti Institute build a stronger online presence, improve access to academic information, and make it easier for prospective students to discover courses and contact the institute.
+
+---
+
+**Designed & Developed by [Hindvansi Tech](https://hindvansi-site.vercel.app/)**
+
+*Web Development & Digital Solutions*
