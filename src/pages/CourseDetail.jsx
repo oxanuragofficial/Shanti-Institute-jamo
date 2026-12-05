@@ -125,7 +125,7 @@ export default function CourseDetail() {
         </aside>
       </div>
 
-      <div className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden">
+      <div data-sticky-cta className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden">
         <a href={telHref()} className="btn btn-navy btn-sm"><Phone size={17} aria-hidden="true" /> Call</a>
         <WhatsAppLink message={enrollMsg} className="btn btn-wa btn-sm"><WhatsAppIcon size={17} /> Enroll Now<span className="sr-only"> in {short} (opens WhatsApp)</span></WhatsAppLink>
       </div>

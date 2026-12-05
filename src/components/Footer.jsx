@@ -76,6 +76,12 @@ export default function Footer() {
           </p>
           <p suppressHydrationWarning>© {year} Shanti Institute Technical Degree College, Jamo.</p>
         </div>
+        <p className="container-x pb-5 text-xs text-navy-200 sm:text-center">
+          Designed &amp; Developed by{' '}
+          <a href="https://hindvansi-site.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-block py-1 font-semibold text-white underline-offset-2 hover:underline">
+            Hindvansi Tech<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </div>
     </footer>
   )
