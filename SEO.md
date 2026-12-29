@@ -29,6 +29,19 @@ Home title: `Shanti Institute Technical Degree College, Jamo | Official Website`
 Not used: `CollegeOrUniversity`, ratings, reviews, accreditation, affiliation, placement, opening hours, coordinates.
 After deploying, check the home page in https://validator.schema.org/ and https://search.google.com/test/rich-results .
 
+### Site name in Google results
+Google picks the name shown above a result itself; markup is a signal, not a command. This site supplies these, kept consistent on every page:
+- `WebSite` name **Shanti Institute Jamo**, alternate names "Shanti Institute Technical Degree College, Jamo" and "SITDC Jamo", `publisher` pointing at the organization.
+- `og:site_name` **Shanti Institute Jamo**.
+- `EducationalOrganization` name stays **Shanti Institute Technical Degree College, Jamo**.
+- The names live in `src/data/site.js` (`siteName`, `name`, `siteAlternateNames`); `npm test` checks them in the built HTML.
+
+**After deploying the change**
+1. Open Google Search Console and inspect `https://sitdcjamo.vercel.app/`.
+2. Click **Test live URL**, then **View tested page → HTML** and confirm `og:site_name` and the `WebSite` JSON-LD show "Shanti Institute Jamo".
+3. Click **Request indexing**.
+4. Wait for Google to recrawl. This can take days or weeks, and a request does not guarantee a change. The site name has only been fixed once Google actually displays it.
+
 ## 5. Sitemap and robots
 Generated into `dist/` on every build. `robots.txt` allows everything and points to `/sitemap.xml`. The sitemap lists indexable canonical URLs only.
 `/placement` and `/placement-terms` are `noindex` and left out until the institute confirms written terms; then set `confirmed: true` in `src/data/placement.js`.
