@@ -146,7 +146,7 @@ export function getJsonLd(seo) {
       hasMap: SITE.googleListingUrl,
       parentOrganization: { '@type': 'Organization', name: SITE.organizationName, url: SITE.organizationUrl },
     },
-    { '@type': 'WebSite', '@id': siteId, url: `${SITE.url}/`, name: SITE.name, alternateName: SITE.alternateNames, inLanguage: 'en-IN', publisher: { '@id': orgId } },
+    { '@type': 'WebSite', '@id': siteId, url: `${SITE.url}/`, name: SITE.siteName, alternateName: SITE.siteAlternateNames, inLanguage: 'en-IN', publisher: { '@id': orgId } },
     {
       '@type': seo.type,
       '@id': `${seo.canonical}#webpage`,
@@ -176,7 +176,7 @@ export function getHeadTags(seo) {
     meta('name', 'description', seo.description),
     meta('name', 'robots', seo.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'),
     meta('property', 'og:type', 'website'),
-    meta('property', 'og:site_name', SITE.name),
+    meta('property', 'og:site_name', SITE.siteName),
     meta('property', 'og:locale', 'en_IN'),
     meta('property', 'og:title', seo.title),
     meta('property', 'og:description', seo.description),

@@ -4,7 +4,11 @@
 // Only edit this file to update contact details across the whole website.
 
 export const SITE = {
+  // Official organization name (the EducationalOrganization in structured data).
   name: 'Shanti Institute Technical Degree College, Jamo',
+  // The website's own short name: WebSite structured data and og:site_name. Google uses these
+  // for the site name shown in search results. Keep it distinct from the official name above.
+  siteName: 'Shanti Institute Jamo',
   shortName: 'Shanti Institute, Jamo',
   parentName: 'Shanti Institute Technical Degree College',
   tagline: 'Technical & Computer Education',
@@ -12,7 +16,9 @@ export const SITE = {
   // Production address. Used for canonical URLs, the sitemap and structured data.
   url: 'https://sitdcjamo.vercel.app',
   // Other names people use for the institute (used in structured data). Confirm with the institute.
-  alternateNames: ['Shanti Institute Jamo', 'SITDC Jamo'],
+  alternateNames: ['Shanti Institute Jamo', 'SITDC Jamo'], // organization
+  // Alternate names of the website: the official name plus other names in use.
+  siteAlternateNames: ['Shanti Institute Technical Degree College, Jamo', 'SITDC Jamo'],
   district: 'Siwan',
   // Paste the content value of Google Search Console's "HTML tag" verification here, then deploy.
   googleSiteVerification: '',
